@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(EnvLabOS LANGUAGES CXX)
+add_executable(devsimd apps/devsimd/main.cpp)
+target_compile_features(devsimd PRIVATE cxx_std_17)
+target_compile_options(devsimd PRIVATE -Wall -Wextra -Wpedantic)
