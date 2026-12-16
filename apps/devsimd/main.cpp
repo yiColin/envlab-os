@@ -6,6 +6,7 @@
 #include <iomanip>
 #include <unistd.h>
 #include <cstring>
+#include "temp/temperature_model.hpp"
 
 namespace {
     volatile std::sig_atomic_t stop_requested = 0;
@@ -30,16 +31,16 @@ int main(){
 
     const auto pid = getpid();
 
-    double temperature = 25.0;
+    TemperatureModel model;
 
     unsigned long long sample = 0;
     std::cerr << "devsimd started pid =" << pid << std::endl;
 
     while(!stop_requested){
-        temperature += (37.0 - temperature) * 0.05;
+        model.step();
         std::cout << "pid = " << pid << "chamber = 1 sample = "<< sample ++
                     << "temperature = " << std::fixed << std::setprecision(2)
-                    << temperature << std::endl;
+                    << model.current() << std::endl;
 
         if(!std::cout) {
             std::cerr << "devsimd: failed to write sample" << std::endl;
